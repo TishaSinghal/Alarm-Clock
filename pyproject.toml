@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clockcli"
+version = "0.1.0"
+description = "A CLI alarm clock with a client-daemon architecture, natural-language scheduling, and escalating fade-in wake actions."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "tisha" }]
+keywords = ["alarm", "clock", "cli", "timer", "daemon"]
+dependencies = [
+    "typer>=0.12",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+clock = "clockcli.cli:app"
+clockd = "clockcli.daemon:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clockcli"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
